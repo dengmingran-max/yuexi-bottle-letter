@@ -10,6 +10,14 @@ const rewardBackdrop = document.querySelector('[data-reward-backdrop]');
 const sidePanel = document.querySelector('[data-side-panel]');
 const toast = document.querySelector('[data-toast]');
 const pauseControl = document.querySelector('[data-pause-toggle]');
+const searchButton = document.querySelector('[data-action-search]');
+const searchRing = document.querySelector('.search-ring');
+const messageBoard = document.querySelector('#message-board');
+const boardText = document.querySelector('.message-board__text');
+const compose = document.querySelector('[data-compose]');
+const composeInput = document.querySelector('[data-compose-input]');
+const composeCount = document.querySelector('[data-compose-count]');
+const messageCount = document.querySelector('[data-message-count]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const letters = [
@@ -28,6 +36,21 @@ let pearls = 3;
 let letterIndex = 0;
 let chargePower = 0;
 let toastTimer = 0;
+let searchIndex = 0;
+let messagesSent = 0;
+
+const searchSpots = [
+  { dx: 0, dy: 0 },
+  { dx: -68, dy: 44 },
+  { dx: -34, dy: 92 },
+  { dx: 38, dy: 30 },
+];
+const searchHints = [
+  '浪花里有光，往左两尺',
+  '光点漂远了一些，在下风口',
+  '这回的光更靠近船边',
+  '换了个方向，浪里有微光',
+];
 
 const stage = [
   ['casting', '渔网扬起，顺着月光撒开'],
@@ -55,6 +78,7 @@ function setPhase(next, text) {
   if (text) statusLine.textContent = text;
   const locked = next !== 'idle';
   castButton.disabled = locked && next !== 'charging';
+  searchButton.disabled = locked;
   pauseControl.disabled = locked;
   document.querySelector('[data-grade-toggle]').disabled = locked;
   document.querySelectorAll('.dock-item').forEach((item) => { item.disabled = locked; });
@@ -181,7 +205,67 @@ function notify(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2100);
 }
 
+function searchAgain() {
+  if (phase !== 'idle') return;
+  searchIndex = (searchIndex + 1) % searchSpots.length;
+  const spot = searchSpots[searchIndex];
+  shell.style.setProperty('--dx', spot.dx + 'px');
+  shell.style.setProperty('--dy', spot.dy + 'px');
+  searchRing.classList.remove('is-searching');
+  void searchRing.getBoundingClientRect();
+  searchRing.classList.add('is-searching');
+  statusLine.textContent = searchHints[searchIndex];
+  meterFill.style.width = '58%';
+  meterText.textContent = '潮汐渐退';
+  notify('又找了一遍 · 漂流瓶换了位置');
+}
+
+function openCompose() {
+  compose.hidden = false;
+  composeCount.textContent = String(composeInput.value.length);
+  messageCount.textContent = String(messagesSent);
+  document.querySelectorAll('.dock-item').forEach((item) => {
+    const current = item.dataset.panel === 'message';
+    item.classList.toggle('is-active', current);
+    current ? item.setAttribute('aria-current', 'page') : item.removeAttribute('aria-current');
+  });
+  composeInput.focus({ preventScroll: true });
+}
+
+function closeCompose() {
+  compose.hidden = true;
+  const seaTab = document.querySelector('.dock-item[data-panel="sea"]');
+  seaTab.classList.add('is-active');
+  seaTab.setAttribute('aria-current', 'page');
+  document.querySelectorAll('.dock-item').forEach((item) => {
+    if (item.dataset.panel !== 'sea') item.classList.remove('is-active');
+  });
+}
+
+function throwBoard() {
+  const text = composeInput.value.trim();
+  if (!text) {
+    composeInput.focus();
+    notify('先写一句话，再投出去');
+    return;
+  }
+  boardText.textContent = text.slice(0, 8);
+  compose.hidden = true;
+  messageBoard.classList.remove('is-thrown');
+  void messageBoard.getBoundingClientRect();
+  messageBoard.classList.add('is-thrown');
+  messagesSent += 1;
+  messageCount.textContent = String(messagesSent);
+  statusLine.textContent = '你的留言板正漂向远方的海';
+  notify('留言板已投出 · 共 ' + messagesSent + ' 块');
+  window.setTimeout(() => messageBoard.classList.remove('is-thrown'), 2700);
+}
+
 function openPanel(name) {
+  if (name === 'message') {
+    openCompose();
+    return;
+  }
   if (name === 'sea') {
     sidePanel.hidden = true;
     document.querySelectorAll('[data-panel].dock-item').forEach((item) => {
@@ -223,6 +307,22 @@ rewardBackdrop.addEventListener('click', updateCollection);
 document.querySelectorAll('[data-panel]').forEach((control) => {
   control.addEventListener('click', () => openPanel(control.dataset.panel));
 });
+
+searchButton.addEventListener('click', searchAgain);
+
+document.querySelectorAll('[data-compose-close]').forEach((control) => {
+  control.addEventListener('click', closeCompose);
+});
+document.querySelector('[data-compose-send]').addEventListener('click', throwBoard);
+composeInput.addEventListener('input', () => {
+  composeCount.textContent = String(composeInput.value.length);
+});
+composeInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    throwBoard();
+  }
+});
 document.querySelectorAll('[data-panel-close]').forEach((control) => {
   control.addEventListener('click', () => {
     sidePanel.hidden = true;
@@ -252,6 +352,7 @@ pauseControl.addEventListener('click', () => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
+    if (!compose.hidden) closeCompose();
     sidePanel.hidden = true;
     if (!reward.hidden) updateCollection();
   }
