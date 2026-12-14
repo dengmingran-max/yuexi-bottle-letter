@@ -1,0 +1,37 @@
+/* 活动示例数据：把下面的内容换成真实名单即可，页面结构无需改动。 */
+window.FESTIVAL_DATA = {
+  games: [
+    { id: 'g01', title: '小小灯塔', year: 2019, genre: '放置 · 治愈', art: 'star', anniversary: false, tagline: '第一束光只够照亮一盏塔灯，也够照亮一整夜。' },
+    { id: 'g02', title: '雾中旅店', year: 2020, genre: '叙事', art: 'cloud', anniversary: false, tagline: '推开门是雾，关上门是别人的故事。' },
+    { id: 'g03', title: '候鸟航线', year: 2021, genre: '模拟经营', art: 'wave', anniversary: false, tagline: '把每一只候鸟都送到该去的地方。' },
+    { id: 'g04', title: '琉璃沙', year: 2022, genre: '解谜', art: 'bottle', anniversary: false, tagline: '沙子会记得踩过它的人。' },
+    { id: 'g05', title: '灯塔之外', year: 2023, genre: '冒险', art: 'moon', anniversary: false, tagline: '灯照不到的地方，就自己走一段。' },
+    { id: 'g06', title: '深海邮局', year: 2024, genre: '叙事 · 书信', art: 'bottle', anniversary: false, tagline: '所有的信都寄得出去，只是慢一点。' },
+    { id: 'g07', title: '纸鸢小队', year: 2024, genre: '合作', art: 'heart', anniversary: false, tagline: '四个人，一根线，一只飞得很歪的纸鸢。' },
+    { id: 'g08', title: '拾光旅人', year: 2025, genre: '放置 · 叙事', art: 'star', anniversary: false, tagline: '一边捡光，一边捡回被弄丢的日子。' },
+    { id: 'g09', title: '潮汐铁道', year: 2025, genre: '模拟经营', art: 'wave', anniversary: false, tagline: '末班车沿着海岸线，每一站都有人等。' },
+    { id: 'g10', title: '雾屿听风', year: 2026, genre: '解谜 · 叙事', art: 'cloud', anniversary: true, tagline: '风穿过岛屿，把七年前的信吹了回来。' },
+    { id: 'g11', title: '星潮邮差', year: 2026, genre: '冒险', art: 'star', anniversary: true, tagline: '骑着星星送包裹，超时就要写检讨。' },
+    { id: 'g12', title: '月汐瓶信', year: 2026, genre: '叙事 · 收集', art: 'moon', anniversary: true, tagline: '每年捞起一只瓶子，就多认识一个陌生人。' },
+  ],
+  prizes: [
+    { id: 'p01', title: '周年纪念贴纸套装', kind: 'sticker', rarity: 'common', note: '十二款游戏各一张，贴满一整本册子。' },
+    { id: 'p02', title: '《月汐瓶信》主题徽章', kind: 'sticker', rarity: 'common', note: '瓶身是磨砂的，别在包上刚刚好。' },
+    { id: 'p03', title: '泰拉玩偶（12cm）', kind: 'plush', rarity: 'rare', note: '限量编号，会蹲下来跟你对视。' },
+    { id: 'p04', title: '戴夫玩偶（会说话）', kind: 'plush', rarity: 'rare', note: '按一下会讲一段制作人的语音。' },
+    { id: 'p05', title: '制作人签名高光卡', kind: 'card', rarity: 'rare', note: '随机一款游戏的签名卡，含烫金编号。' },
+    { id: 'p06', title: '游戏原声试听码', kind: 'coupon', rarity: 'common', note: '十首还没公开的原声曲。' },
+    { id: 'p07', title: '周年限定周边礼盒', kind: 'bundle', rarity: 'legendary', note: '徽章、贴纸、亚克力立牌与帆布袋的组合。' },
+    { id: 'p08', title: '周年红包封面 + 激活码', kind: 'coupon', rarity: 'legendary', note: '活动期间每只漂流瓶都会附赠一枚激活码。' },
+  ],
+  seeds: [
+    { id: 's01', name: '夜航的渡鸦', game: '月汐瓶信', message: '第一次在游戏里等到有人捞起我的瓶子。', x: 22, y: 30, anniversary: true },
+    { id: 's02', name: '拾贝的猫', game: '深海邮局', message: '我把今年的遗憾写成了信，寄给还没遇见的人。', x: 44, y: 20, anniversary: false },
+    { id: 's03', name: '星潮信使', game: '星潮邮差', message: '包裹准时送达，附赠一句今天也要加油。', x: 63, y: 32, anniversary: true },
+    { id: 's04', name: '雾岛守灯人', game: '雾屿听风', message: '第七年的雾比往年薄了一点。', x: 78, y: 24, anniversary: true },
+    { id: 's05', name: '潮汐铁道员', game: '潮汐铁道', message: '末班车到站的时候，我总会多等一个人。', x: 18, y: 58, anniversary: false },
+    { id: 's06', name: '纸鸢线轴', game: '纸鸢小队', message: '我们四个人的名字，终于都印在同一张卡上了。', x: 37, y: 66, anniversary: false },
+    { id: 's07', name: '琉璃沙旅人', game: '琉璃沙', message: '解不开的谜题，就先放进瓶子里吧。', x: 56, y: 74, anniversary: false },
+    { id: 's08', name: '拾光的人', game: '拾光旅人', message: '我捡到了一整年的光，分你一半。', x: 71, y: 58, anniversary: false },
+  ],
+};

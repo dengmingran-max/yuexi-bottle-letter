@@ -199,13 +199,28 @@
 
     <div class="reward-backdrop" data-reward-backdrop hidden></div>
     <div class="reward-card" data-reward role="dialog" aria-modal="true" aria-labelledby="reward-title" aria-live="polite" hidden>
-      <button class="reward-close" type="button" data-reward-close aria-label="关闭收获">×</button>
-      <div class="reward-bottle" aria-hidden="true"><span>✦</span></div>
-      <p class="reward-eyebrow">漂流瓶已捞起</p>
-      <h2 id="reward-title" data-reward-title>一封来自月光海的信</h2>
-      <p class="reward-note" data-reward-note>“今晚的月亮，也落在你的海面了吗？”</p>
-      <div class="reward-stamp"><span aria-hidden="true">✧</span><span>微光碎片 <b data-reward-points>＋1</b></span></div>
-      <button class="collect-button" type="button" data-collect>收入瓶册</button>
+      <svg class="reward-card__glass" viewBox="0 0 300 430" aria-hidden="true">
+        <defs>
+          <linearGradient id="reward-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fdf6e2"/><stop offset=".55" stop-color="#f2e6c6"/><stop offset="1" stop-color="#e2d0a6"/>
+          </linearGradient>
+          <linearGradient id="reward-cork" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d8b077"/><stop offset="1" stop-color="#8a5c2a"/>
+          </linearGradient>
+        </defs>
+        <rect x="118" y="0" width="64" height="42" rx="10" fill="url(#reward-cork)"/>
+        <path d="M104 42h92v24c0 22 11 33 27 44 24 17 37 38 37 68v196c0 37-35 61-103 61s-103-24-103-61V178c0-30 13-51 37-68 16-11 27-22 27-44z" fill="url(#reward-glass)" stroke="#d9bd7f" stroke-width="2"/>
+        <path d="M72 196c-6 60-4 118 5 152" fill="none" stroke="#fffdf2" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div class="reward-card__inner">
+        <button class="reward-close" type="button" data-reward-close aria-label="关闭收获">×</button>
+        <div class="reward-bottle" aria-hidden="true"><span>✦</span></div>
+        <p class="reward-eyebrow">漂流瓶已捞起</p>
+        <h2 id="reward-title" data-reward-title>一封来自月光海的信</h2>
+        <p class="reward-note" data-reward-note>“今晚的月亮，也落在你的海面了吗？”</p>
+        <div class="reward-stamp"><span aria-hidden="true">✧</span><span>微光碎片 <b data-reward-points>＋1</b></span></div>
+        <button class="collect-button" type="button" data-collect>收入瓶册</button>
+      </div>
     </div>
 
     <div class="side-panel" data-side-panel role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
