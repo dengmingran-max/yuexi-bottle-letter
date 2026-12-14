@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="round" data-buttons="pill" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122d43">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>月汐瓶信｜漂流瓶收集游戏</title>
+  <meta name="description" content="在月色海面撒下渔网，捞起漂流瓶，打开一封来自远方的信。">
+  <meta property="og:title" content="月汐瓶信｜漂流瓶收集游戏">
+  <meta property="og:description" content="按住蓄力，在月光海面捞起漂流瓶。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <!-- Gaming · mobile-first fairy-tale fishing game · moonlit sea, sea-glass and warm gold · one continuous cast-to-reward scene -->
+    <main class="game-shell" id="top" data-phase="idle" data-grade="night" data-view="first-person">
+    <section class="game-level" aria-labelledby="game-title">
+    <svg class="sea-scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" role="img" aria-label="从船内望向月光海面与漂流瓶">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#101d3b"/><stop offset=".48" stop-color="#25466a"/><stop offset="1" stop-color="#6e9b9a"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#356c78"/><stop offset=".5" stop-color="#174858"/><stop offset="1" stop-color="#102c42"/></linearGradient>
+        <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d68b"/><stop offset="1" stop-color="#cf9656"/></linearGradient>
+        <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f4cc"/><stop offset=".48" stop-color="#c8e6d8"/><stop offset="1" stop-color="#7cb8b2"/></linearGradient>
+        <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b4830"/><stop offset="1" stop-color="#412b1d"/></linearGradient>
+        <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8834a"/><stop offset="1" stop-color="#7a4f26"/></linearGradient>
+        <radialGradient id="moon-halo"><stop stop-color="#fff3c6" stop-opacity=".3"/><stop offset="1" stop-color="#fff3c6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="magic-core"><stop stop-color="#fffef0" stop-opacity="1"/><stop offset=".28" stop-color="#fff3b8" stop-opacity=".82"/><stop offset="1" stop-color="#f9dc74" stop-opacity="0"/></radialGradient>
+        <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gold-glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="water-clip"><path d="M0 374 Q60 359 121 374T244 374T390 373V844H0Z"/></clipPath>
+        <clipPath id="moon-clip"><circle cx="262" cy="232" r="27"/></clipPath>
+      </defs>
+
+      <rect class="world-edge" width="390" height="844" fill="#102c42"/>
+      <g class="camera">
+      <path fill="url(#sky)" d="M0 0h390v390H0z"/>
+      <g class="moon">
+        <circle cx="262" cy="232" r="108" fill="url(#moon-halo)"/>
+        <circle cx="262" cy="232" r="27" fill="#fff1c5"/>
+        <circle cx="272" cy="222" r="25" fill="#1d3355" opacity=".95" clip-path="url(#moon-clip)"/>
+      </g>
+      <g class="stars" fill="#fff0bc" transform="translate(0 26)">
+        <circle cx="39" cy="124" r="1.8"/><circle cx="81" cy="91" r="1.3"/><circle cx="128" cy="155" r="1.4"/><circle cx="191" cy="92" r="1.6"/><circle cx="238" cy="115" r="1.2"/><circle cx="351" cy="99" r="1.4"/><circle cx="354" cy="227" r="1.7"/><circle cx="63" cy="219" r="1.2"/><circle cx="174" cy="245" r="1.5"/><circle cx="116" cy="282" r="1.1"/><circle cx="328" cy="287" r="1.3"/>
+        <path d="M64 169v8m-4-4h8M340 148v7m-3.5-3.5h7M155 198v6m-3-3h6" stroke="#fff0bc" stroke-width="1.2"/>
+      </g>
+      <g class="cloud-clouds" fill="#617b91" opacity=".42">
+        <path d="M-18 318c4-17 20-25 36-21 9-22 41-18 46 4 16-2 25 8 25 20 0 11-9 17-22 17H7c-16 0-28-8-25-20z"/>
+        <path d="M268 314c3-13 16-20 29-16 8-17 31-14 36 4 13-1 22 6 22 16 0 9-8 14-18 14h-52c-13 0-21-7-17-18z"/>
+      </g>
+
+      <path fill="#203d59" d="M0 359q24-13 47-2 15-27 34-4 25-18 43 5 30-16 55 3 25-21 47 1 26-17 48 3 28-24 45-2 27-20 47-6 16-4 24 1v54H0z"/>
+      <g class="far-island" fill="#294d62">
+        <path d="M0 369q37-19 73-8 28-12 58 7v24H0z"/>
+        <path d="M258 367q28-18 55-7 24-13 52 1 18-4 25 4v33H258z"/>
+        <path d="M34 355l8-23 8 23m2 3 7-18 7 18m236 7 8-26 9 26m4 0 6-17 6 17" fill="#31596b"/>
+        <path d="M67 352v-20l7-8 7 8v25m220 1v-27l9-10 9 10v28m-20-16h40" fill="#3f6875"/>
+      </g>
+      <path fill="url(#sea)" d="M0 374q60-16 121 0t123 0 146 0v470H0z"/>
+      <g clip-path="url(#water-clip)" class="water-lines" fill="none" stroke-linecap="round">
+        <path d="M-20 405q38-12 76 0t77 0 77 0 77 0 123 0" stroke="#a3c6b9" stroke-opacity=".28" stroke-width="2"/>
+        <path d="M-30 454q45-13 90 0t90 0 90 0 90 0 90 0" stroke="#a8d4c5" stroke-opacity=".28" stroke-width="1.5"/>
+        <path d="M-18 512q35-10 70 0t70 0 70 0 70 0 70 0 70 0" stroke="#9ac9c1" stroke-opacity=".23" stroke-width="1.3"/>
+        <path d="M-20 569q42-12 84 0t84 0 84 0 84 0 84 0" stroke="#bad9c8" stroke-opacity=".2" stroke-width="1.3"/>
+        <path d="M-10 679q32-9 64 0t64 0 64 0 64 0 64 0 64 0" stroke="#a7d0c7" stroke-opacity=".18" stroke-width="1.3"/>
+        <path d="M9 432h48m28 43h34m191-38h51m-143 85h41m75 39h33M40 621h40m190-21h35" stroke="#f5e4aa" stroke-opacity=".4" stroke-width="2"/>
+      </g>
+      <path class="moon-road" d="M262 262C254 320 268 344 266 414" fill="none" stroke="#ffedbb" stroke-opacity=".31" stroke-width="24" stroke-linecap="round" filter="url(#soft-glow)"/>
+
+        <g class="bottle bottle-float" id="scene-bottle">
+          <ellipse cx="318" cy="427" rx="22" ry="5" fill="#d6f4dc" opacity=".24"/>
+          <g transform="rotate(13 318 412)">
+            <rect x="308" y="398" width="20" height="33" rx="8" fill="url(#bottle)" stroke="#e9f4cd" stroke-width="1.6"/>
+            <rect x="313" y="392" width="10" height="9" rx="2.5" fill="#f2cd80"/>
+            <path d="M312 414q5 4 11 0" fill="none" stroke="#f4ffe1" stroke-opacity=".75" stroke-width="1.5"/>
+            <path d="M316 405h4" stroke="#fffbe2" stroke-opacity=".7" stroke-width="1.4"/>
+          </g>
+        </g>
+        <g class="catch-ripples" fill="none" stroke="#f4dda1" stroke-width="1.4" opacity="0">
+          <ellipse cx="239" cy="566" rx="25" ry="6"/><ellipse cx="239" cy="566" rx="40" ry="10"/><ellipse cx="239" cy="566" rx="58" ry="14"/>
+        </g>
+        <g class="first-person" id="first-person-view" aria-hidden="true">
+          <g class="fp-deck">
+            <path d="M0 762h390v82H0z" fill="url(#deck)"/>
+            <path d="M0 784q195-8 390 0M0 810q195-8 390 0" fill="none" stroke="#3f2818" stroke-opacity=".4" stroke-width="2"/>
+            <path d="M96 762v82M248 762v82" fill="none" stroke="#3f2818" stroke-opacity=".26" stroke-width="2"/>
+            <path d="M0 766q195-8 390 0" fill="none" stroke="#b8834a" stroke-opacity=".28" stroke-width="2"/>
+          </g>
+          <g class="fp-rail">
+            <path d="M0 758Q195 746 390 758v12Q195 758 0 770z" fill="#241608" opacity=".35"/>
+            <path d="M0 734Q195 722 390 734v26Q195 748 0 760z" fill="url(#rail)" stroke="#5f3d21" stroke-width="1.4"/>
+            <path d="M0 734Q195 722 390 734" fill="none" stroke="#ffe4a8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M0 749Q195 737 390 749" fill="none" stroke="#7d5227" stroke-opacity=".45" stroke-width="2"/>
+          </g>
+          <g class="fp-sleeves">
+            <path class="fp-sleeve fp-sleeve-left" d="M-30 862Q22 792 62 742T146 646" fill="none" stroke="#1b4159" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="fp-sleeve fp-sleeve-left" d="M-30 862Q22 792 62 742T146 646" fill="none" stroke="#3b7ea9" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="fp-sleeve fp-sleeve-right" d="M420 862Q386 792 348 742T266 662" fill="none" stroke="#1b4159" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="fp-sleeve fp-sleeve-right" d="M420 862Q386 792 348 742T266 662" fill="none" stroke="#3b7ea9" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M138 660l18-12M258 676l16-11" fill="none" stroke="#bcd9ea" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+          </g>
+        </g>
+
+        <g class="net" id="fishing-net">
+          <path class="net-rope" d="M266 662Q262 640 244 622" fill="none" stroke="#e4d5a8" stroke-width="2" stroke-dasharray="4 4"/>
+          <ellipse cx="222" cy="590" rx="56" ry="46" fill="#e1f2ce" fill-opacity=".09" stroke="#e9edc7" stroke-width="2.2"/>
+          <path d="M184 561l76 60m-92-38 74 60m-50-78 63 51m-78-33 62-44m-47 61 66-45m-48 62 60-41" fill="none" stroke="#e2e9c9" stroke-opacity=".72" stroke-width="1.15"/>
+          <path d="M172 584q50 23 100 11M181 569q43 19 86 8M187 555q30 14 65 11" fill="none" stroke="#f7f2d4" stroke-opacity=".45" stroke-width="1"/>
+          <path d="M258 654l10-9 8 5-8 8z" fill="#f4d98e"/>
+        </g>
+
+        <g class="magic" id="magic-fx" transform="translate(239 566)" pointer-events="none">
+          <circle class="magic-core" r="36" fill="url(#magic-core)" opacity="0"/>
+          <circle class="magic-ring ring-a" r="24" fill="none" stroke="#fff4ba" stroke-width="2" stroke-dasharray="3 7" opacity="0"/>
+          <circle class="magic-ring ring-b" r="37" fill="none" stroke="#e9c65f" stroke-width="1.4" stroke-dasharray="14 12" opacity="0"/>
+          <path class="magic-spark" d="M35-40l2.5-6 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5zM39 21l2.5-6 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5z" fill="#fff5c4" opacity="0"/>
+          <path class="magic-trail" d="M-27 20C-7-13 15-14 31-5" fill="none" stroke="#fff6c8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="70"/>
+        </g>
+      </g>
+      <rect class="screen-flash" width="390" height="844" fill="#fffef1" opacity="0"/>
+    </svg>
+
+    <header class="hud" aria-label="游戏状态">
+      <a class="skip-link" href="#cast-actions">跳到捞取操作</a>
+      <div class="chapter-pill">
+        <span class="chapter-moon" aria-hidden="true">☾</span>
+        <span><h1 class="chapter-title" id="game-title">漂流瓶收集游戏</h1><small>雾岛海域 · 夜航</small></span>
+        <span class="route-mark" aria-hidden="true">✧</span>
+      </div>
+      <div class="hud-tools">
+        <button class="motion-pause" type="button" data-pause-toggle aria-pressed="false" aria-label="暂停环境动效">
+          <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
+          <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg>
+        </button>
+        <div class="pearl-counter" role="status" aria-label="微光碎片总数">
+          <span class="pearl-icon" aria-hidden="true">✦</span><span data-pearls>03</span>
+        </div>
+      </div>
+    </header>
+
+    <button class="weather-chip" type="button" data-grade-toggle aria-label="切换海面光景">
+      <span class="weather-moon" aria-hidden="true">☾</span><span data-grade-label>月光正好</span><span class="weather-swap" aria-hidden="true">↻</span>
+    </button>
+
+    <div class="scene-whispers" aria-live="polite">
+      <span class="whisper-star" aria-hidden="true">✦</span>
+      <span class="whisper-text" data-status>附近有一只漂流瓶</span>
+      <span class="whisper-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="game-controls" id="cast-actions" role="group" aria-label="捞取漂流瓶">
+      <div class="tide-meter" aria-label="潮汐能量">
+        <span class="tide-meter__symbol" aria-hidden="true">✧</span>
+        <div class="tide-meter__track"><span data-tide-fill></span></div>
+        <span class="tide-meter__text" data-tide-text>潮汐蓄力</span>
+      </div>
+      <button class="cast-button" type="button" data-action>
+        <span class="cast-button__shine" aria-hidden="true"></span>
+        <span class="cast-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5q8 0 16 14M7 8l10 2M10 11l7 4M13 14l3 2"/></svg></span>
+        <span class="cast-button__copy"><span class="cast-button__label" data-action-label>捞一次</span><span class="cast-button__hint" data-action-hint>按住蓄力 · 松手撒网</span></span>
+      </button>
+      <nav class="game-dock" aria-label="游戏菜单">
+        <button class="dock-item is-active" type="button" data-panel="sea" aria-current="page"><span class="dock-icon dock-icon--wave" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13q3-4 6 0t6 0 6 0M3 18q3-4 6 0t6 0 6 0"/></svg></span><span>海面</span></button>
+        <button class="dock-item" type="button" data-panel="bottles"><span class="dock-icon dock-icon--bottle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l2-3zM9 7h6m-7 6q4 2 8 0"/></svg></span><span>瓶册</span></button>
+        <button class="dock-item" type="button" data-panel="map"><span class="dock-icon dock-icon--star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.1 6.1L20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.9zM18.5 3v4m-2-2h4M5 18v3m-1.5-1.5h3"/></svg></span><span>星图</span></button>
+      </nav>
+    </div>
+
+    <div class="reward-backdrop" data-reward-backdrop hidden></div>
+    <div class="reward-card" data-reward role="dialog" aria-modal="true" aria-labelledby="reward-title" aria-live="polite" hidden>
+      <button class="reward-close" type="button" data-reward-close aria-label="关闭收获">×</button>
+      <div class="reward-bottle" aria-hidden="true"><span>✦</span></div>
+      <p class="reward-eyebrow">漂流瓶已捞起</p>
+      <h2 id="reward-title" data-reward-title>一封来自月光海的信</h2>
+      <p class="reward-note" data-reward-note>“今晚的月亮，也落在你的海面了吗？”</p>
+      <div class="reward-stamp"><span aria-hidden="true">✧</span><span>微光碎片 <b data-reward-points>＋1</b></span></div>
+      <button class="collect-button" type="button" data-collect>收入瓶册</button>
+    </div>
+
+    <div class="side-panel" data-side-panel role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+      <div class="panel-scrim" data-panel-close></div>
+      <div class="panel-sheet">
+        <div class="panel-grab" aria-hidden="true"></div>
+        <button class="panel-close" type="button" data-panel-close aria-label="关闭菜单">×</button>
+        <p class="panel-eyebrow" data-panel-eyebrow>航海笔记</p>
+        <h2 id="panel-title" data-panel-title>瓶册</h2>
+        <div class="panel-art" aria-hidden="true"><span>✧</span><i></i><b>☾</b></div>
+        <p class="panel-copy" data-panel-copy>收起漂流瓶后，它们会留在这里。今晚的海风还没写下第一行。</p>
+        <div class="panel-count"><span data-panel-count>已收藏 0 只</span><span>远方来信 <b>·</b> 等待发现</span></div>
+      </div>
+    </div>
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="prototype.js" defer></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>
