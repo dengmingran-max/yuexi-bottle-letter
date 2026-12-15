@@ -222,39 +222,10 @@ a { color: inherit; }
 .wall__badge { display: inline-block; padding: 3px 9px; border-radius: 99px; background: linear-gradient(100deg, #f0d089, #d9a94f); color: #4a3410; font-size: 10px; font-weight: 700; }
 .wall__seal { position: absolute; top: 12px; right: 12px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(180 120 40 / 45%); border-radius: 50%; color: #a9752f; font-size: 13px; }
 
-.video-tile { max-width: 640px; margin-inline: auto; padding: 0; }
-.video-tile__frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 0;
-  background: linear-gradient(170deg, #1d4a63, #0b2335);
-}
-.video-tile__art { position: absolute; inset: 0; }
-.video-tile__play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 58px;
-  height: 58px;
-  place-items: center;
-  border: 1px solid rgb(255 240 190 / 60%);
-  border-radius: 50%;
-  background: rgb(10 26 40 / 62%);
-  color: var(--gold-soft);
-  transform: translate(-50%, -50%);
-  transition: transform .18s ease, background-color .2s ease;
-}
-.video-tile__frame:hover .video-tile__play { transform: translate(-50%, -50%) scale(1.07); background: rgb(18 44 62 / 78%); }
-.video-tile__play svg { width: 22px; height: 22px; fill: currentColor; }
-.video-tile__body { padding: 16px 18px 18px; }
-
 .fx-section { margin-top: 34px; }
 .fx-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
 .fx-section__head h2 { margin: 0; font-size: 24px; line-height: 1.35; }
+.fx-section__head h2 i { display: inline-block; margin-right: 9px; color: var(--gold); font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: .08em; vertical-align: 3px; }
 .fx-section__head p { margin: 0; color: #9fb3ab; font-size: 12px; }
 
 .card-lab { display: grid; gap: 18px; padding: 18px; }
@@ -299,6 +270,9 @@ a { color: inherit; }
 .memcard__seal { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(160 110 50 / 45%); border-radius: 50%; color: #a9752f; font-size: 15px; }
 
 .map-wrap { padding: 16px; }
+.map-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.map-head h3 { margin: 4px 0 0; font-size: 17px; }
+.map-hint { margin: 0; color: var(--gold); font-size: 12px; }
 .map-stage { position: relative; overflow: hidden; border-radius: 16px; background: linear-gradient(175deg, #10344a, #0a2131); }
 .map-stage svg { display: block; width: 100%; height: auto; }
 .pin { cursor: pointer; }
@@ -306,6 +280,7 @@ a { color: inherit; }
 .pin:hover circle { r: 9; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: #a9bcb3; font-size: 11px; }
 .map-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--gold); }
+.map-legend__tip { margin-left: auto; color: #8fa69d; }
 
 .bottle-modal {
   position: fixed;
@@ -376,24 +351,6 @@ a { color: inherit; }
   transition: opacity .22s ease, transform .22s ease;
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-
-.player {
-  position: fixed;
-  z-index: 70;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgb(5 13 22 / 82%);
-}
-.player__panel { width: min(520px, 100%); padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgb(12 30 45 / 96%); }
-.player__stage { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 9; background: linear-gradient(170deg, #1d4a63, #0b2335); }
-.player__caption { margin: 12px 2px 2px; color: #c3d2c9; font-size: 13px; line-height: 1.7; }
-.player__close { display: block; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: transparent; color: var(--ink); }
-.reward-envelope { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 14px; background: linear-gradient(160deg, #c9402f, #8f2a1e); color: #ffeede; }
-.reward-envelope b { font-size: 15px; }
-.reward-envelope code { font-size: 18px; letter-spacing: .16em; }
-.qr { width: 116px; height: 116px; border-radius: 10px; background: #fff; padding: 8px; }
 
 @media (max-width: 420px) {
   .fx-nav__links a { padding: 7px 8px; font-size: 11px; }

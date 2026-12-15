@@ -82,68 +82,6 @@ function renderWall() {
   });
 }
 
-/* ---------- 短片 ---------- */
-const FILM_SCENE =
-  '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">' +
-  '<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#13294a"/><stop offset=".55" stop-color="#2d5875"/><stop offset="1" stop-color="#6b9a95"/></linearGradient>' +
-  '<radialGradient id="fglow"><stop stop-color="#fff3c6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c6" stop-opacity="0"/></radialGradient></defs>' +
-  '<rect width="320" height="200" fill="url(#fsky)"/>' +
-  '<circle cx="228" cy="56" r="46" fill="url(#fglow)"/><circle cx="228" cy="56" r="15" fill="#fff1c5"/>' +
-  '<g fill="#fff0bc"><circle cx="42" cy="38" r="1.5"/><circle cx="96" cy="26" r="1.2"/><circle cx="150" cy="48" r="1.6"/><circle cx="288" cy="30" r="1.3"/></g>' +
-  '<path d="M0 104q80-16 160 0t160 0v96H0z" fill="#17485a"/>' +
-  '<g fill="none" stroke="#9fd0c2" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"><path d="M-10 128q40-10 80 0t80 0 80 0"/><path d="M-10 152q50-12 100 0t100 0 60 0"/><path d="M-10 176q60-12 120 0t120 0"/></g>' +
-  '<g class="film-bottle" transform="translate(160 150)"><rect x="-7" y="-14" width="14" height="24" rx="5" fill="#f2efcf" stroke="#cfe6d6"/><rect x="-3" y="-18" width="6" height="6" rx="2" fill="#e8c379"/></g>' +
-  '</svg>';
-
-function renderFilm() {
-  const tile = $('#film-tile');
-  tile.innerHTML =
-    '<button class="video-tile__frame" type="button" id="film-open" aria-label="播放 XD 独立游戏漂流瓶短片">' +
-      '<span class="video-tile__art">' + FILM_SCENE + '</span>' +
-      '<span class="video-tile__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>' +
-    '</button>' +
-    '<div class="video-tile__body">' +
-      '<p class="tile__kicker">Bottle Film</p>' +
-      '<h3>《月汐瓶信》短片：把这一年抛进海里</h3>' +
-      '<p>三分半钟，看完就能拿到周年红包封面与激活码，片尾会自己弹出来。</p>' +
-    '</div>';
-  $('#film-open').addEventListener('click', openPlayer);
-}
-
-function fakeQr(seed) {
-  let h = 0;
-  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) % 99991;
-  const cells = 21;
-  const size = 100;
-  const cell = size / cells;
-  let rects = '';
-  for (let y = 0; y < cells; y += 1) {
-    for (let x = 0; x < cells; x += 1) {
-      h = (h * 1103515245 + 12345) % 2147483648;
-      const finder =
-        (x < 7 && y < 7) || (x > cells - 8 && y < 7) || (x < 7 && y > cells - 8);
-      if (finder || h % 100 < 46) {
-        rects += '<rect x="' + (x * cell).toFixed(1) + '" y="' + (y * cell).toFixed(1) + '" width="' + cell.toFixed(1) + '" height="' + cell.toFixed(1) + '" fill="#101820"/>';
-      }
-    }
-  }
-  return '<svg viewBox="0 0 100 100" width="100%" height="100%">' + rects + '</svg>';
-}
-
-function openPlayer() {
-  const player = $('#player');
-  $('#player-stage').innerHTML = FILM_SCENE;
-  $('#player-caption').textContent = '短片播放中……（此处为视频位，正式视频文件就位后替换）';
-  $('#player-reward').hidden = true;
-  player.hidden = false;
-  window.setTimeout(() => {
-    if (player.hidden) return;
-    $('#player-caption').textContent = '片尾红包：扫码或输入激活码，领取 2026 周年头像框与红盖封面。';
-    $('#player-reward').hidden = false;
-    $('#player-qr').innerHTML = fakeQr('XD-2026-8842');
-  }, 3200);
-}
-
 /* ---------- 纪念卡 ---------- */
 const state = {
   card: { name: '', game: '', wish: '', code: 'XD-2026-' + String(Math.floor(1000 + Math.random() * 8999)) },
@@ -311,6 +249,15 @@ function exchangeCard() {
 }
 
 function throwOwnBottle() {
+  const form = new FormData($('#card-form'));
+  const name = String(form.get('name') || '').trim();
+  const game = String(form.get('game') || '').trim();
+  const wish = String(form.get('wish') || '').trim();
+  if (name) state.card.name = name;
+  if (game) state.card.game = game;
+  if (wish) state.card.wish = wish;
+  state.card.code = cardCode();
+  renderCard();
   if (!state.card.name) {
     notify('先在上方写好名字，再抛瓶子');
     document.querySelector('#card').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -349,7 +296,6 @@ function init() {
   renderHeroStats();
   renderPrizes();
   renderWall();
-  renderFilm();
   fillGameOptions();
   renderCard();
 
@@ -375,23 +321,23 @@ function init() {
     renderCard();
     notify('纪念卡已生成 · 编号 ' + state.card.code);
   });
+  $('#card-form').addEventListener('input', (event) => {
+    const form = new FormData(event.target);
+    state.card.name = String(form.get('name') || '').trim();
+    state.card.game = String(form.get('game') || '').trim();
+    state.card.wish = String(form.get('wish') || '').trim();
+    renderCard();
+  });
 
   $('#card-download').addEventListener('click', downloadCard);
+  $('#card-throw').addEventListener('click', throwOwnBottle);
   $('#bottle-close').addEventListener('click', () => { $('#bottle-modal').hidden = true; });
   $('#bottle-exchange').addEventListener('click', exchangeCard);
-  $('#player-close').addEventListener('click', () => { $('#player').hidden = true; });
-  $('#player').addEventListener('click', (event) => { if (event.target.id === 'player') $('#player').hidden = true; });
   $('#bottle-modal').addEventListener('click', (event) => { if (event.target.id === 'bottle-modal') $('#bottle-modal').hidden = true; });
-
-  const throwBtn = el('button', 'fx-btn fx-btn--gold', '把我的纪念卡抛进海里');
-  throwBtn.type = 'button';
-  throwBtn.addEventListener('click', throwOwnBottle);
-  $('.map-wrap').appendChild(throwBtn);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       $('#bottle-modal').hidden = true;
-      $('#player').hidden = true;
     }
   });
 }

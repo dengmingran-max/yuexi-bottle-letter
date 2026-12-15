@@ -23,8 +23,7 @@
     <div class="fx-nav__links">
       <a href="#prize">奖池</a>
       <a href="#wall">纪念墙</a>
-      <a href="#card">纪念卡</a>
-      <a href="#map">玩家地图</a>
+      <a href="#card">纪念卡 · 海图</a>
     </div>
   </nav>
 
@@ -35,7 +34,7 @@
       <p class="fx-hero__lead">从时间线上的第一款游戏，到今晚海面上的第 N 只瓶子。把走过的路做成纪念卡，抛进海里，等一个人把它捞起来。</p>
       <div class="fx-hero__actions">
         <a class="fx-btn fx-btn--gold" href="#card">生成我的纪念卡</a>
-        <a class="fx-btn" href="#map">抛一只漂流瓶</a>
+        <a class="fx-btn" href="#card">抛一只漂流瓶</a>
       </div>
       <div class="fx-statline" id="hero-stats"></div>
       <div class="fx-hero__art" aria-hidden="true">
@@ -57,7 +56,7 @@
 
     <section class="fx-section" id="prize">
       <div class="fx-section__head">
-        <h2>奖池</h2>
+        <h2><i>01</i> 奖池</h2>
         <p>参加活动就有机会拿到下面这些</p>
       </div>
       <div class="fx-flow" id="prize-flow"></div>
@@ -65,24 +64,16 @@
 
     <section class="fx-section" id="wall">
       <div class="fx-section__head">
-        <h2>XD 独立游戏时间线</h2>
+        <h2><i>02</i> XD 独立游戏时间线</h2>
         <p>木质是往年的作品，金色框是 2026 周年场</p>
       </div>
       <div class="fx-flow" id="wall-flow"></div>
     </section>
 
-    <section class="fx-section" id="film">
-      <div class="fx-section__head">
-        <h2>XD 独立游戏漂流瓶</h2>
-        <p>看完短片，末尾有一份红包封面与激活码</p>
-      </div>
-      <div class="tile video-tile" id="film-tile"></div>
-    </section>
-
     <section class="fx-section" id="card">
       <div class="fx-section__head">
-        <h2>生成你的 XD 独立游戏纪念卡</h2>
-        <p>填三项就能带走这张卡</p>
+        <h2><i>03</i> 生成你的 XD 独立游戏纪念卡</h2>
+        <p>填完把它抛进海里，等一个人来捞</p>
       </div>
       <div class="tile card-lab">
         <form class="form-row" id="card-form">
@@ -99,8 +90,9 @@
             <textarea name="wish" maxlength="40" placeholder="今年最难忘的是……"></textarea>
           </label>
           <div class="form-actions">
-            <button class="fx-btn fx-btn--gold" type="submit">生成纪念卡</button>
+            <button class="fx-btn" type="submit">生成纪念卡</button>
             <button class="fx-btn" type="button" id="card-download">保存成图片</button>
+            <button class="fx-btn fx-btn--gold" type="button" id="card-throw">把卡抛进海里</button>
           </div>
         </form>
         <div class="memcard" id="memcard">
@@ -117,25 +109,25 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="fx-section" id="map">
-      <div class="fx-section__head">
-        <h2>玩家地图 · 交换你的纪念卡</h2>
-        <p>点海上的任意一只瓶子，看看是谁抛的</p>
-      </div>
-      <div class="tile map-wrap">
+      <div class="tile map-wrap" id="map">
+        <div class="map-head">
+          <div>
+            <p class="tile__kicker">Player Map</p>
+            <h3>玩家地图 · 交换你的纪念卡</h3>
+          </div>
+          <p class="map-hint" id="map-count">—</p>
+        </div>
         <div class="map-stage" id="map-stage"></div>
         <div class="map-legend">
           <span><i></i>玩家抛出的瓶子</span>
           <span><i style="background:#a8dbca"></i>周年场瓶子</span>
-          <span id="map-count">—</span>
+          <span class="map-legend__tip">点开任意一只瓶子，可以交换纪念卡</span>
         </div>
       </div>
     </section>
 
     <footer class="fx-footer">
-      XD 独立游戏 · 月汐瓶信。奖池与纪念墙内容为活动示例数据，可在 festival-data.js 中替换；短片位等待正式视频文件接入。
+      XD 独立游戏 · 月汐瓶信。奖池与纪念墙内容为活动示例数据，可在 festival-data.js 中替换。
     </footer>
   </main>
 
@@ -170,20 +162,6 @@
           <button type="button" id="bottle-close">把瓶子放回海里</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="player" id="player" hidden>
-    <div class="player__panel">
-      <div class="player__stage" id="player-stage"></div>
-      <p class="player__caption" id="player-caption"></p>
-      <div class="reward-envelope" id="player-reward">
-        <b>周年红包封面</b>
-        <span>激活码 <code id="player-code">XD-2026-8842</code></span>
-        <span>扫码领取周年头像框与红盖封面（示意码，正式投放时替换）</span>
-        <div class="qr" id="player-qr"></div>
-      </div>
-      <button class="player__close" type="button" id="player-close">关闭</button>
     </div>
   </div>
 
