@@ -43,6 +43,7 @@ function renderPrizes() {
   const head = el('div', 'tile tile--title');
   head.innerHTML = '<p class="tile__kicker">Prize Pool</p><h2>这一池奖品</h2><p>常规奖品之外，还有几款大家熟悉的游戏周边——数量不多，先到先得。</p>';
   flow.appendChild(head);
+  flow.appendChild(myCoversTile());
 
   D.prizes.forEach((prize) => {
     const tile = el('div', 'tile' + (prize.rarity === 'rare' || prize.rarity === 'legendary' ? ' prize--rare' : ''));
@@ -57,6 +58,54 @@ function renderPrizes() {
       '</div>';
     flow.appendChild(tile);
   });
+}
+
+/* ---------- 我已收集的红包封面（来自 Cloudflare Worker） ---------- */
+function myCoversTile() {
+  const tile = el('div', 'tile tile--covers');
+  tile.innerHTML =
+    '<p class="tile__kicker">My Collection</p>' +
+    '<h3>你已收集的红包封面</h3>' +
+    '<p class="covers__loading" data-covers-body>正在连海面…</p>';
+  const body = $('[data-covers-body]', tile);
+
+  if (!window.XD_API) {
+    body.textContent = '领取接口未接入，稍后再来看看。';
+    return tile;
+  }
+
+  window.XD_API.claims()
+    .then((result) => {
+      if (!result || result.ok !== true) {
+        body.textContent = '暂时连不上海面，等一会儿再试。';
+        return;
+      }
+      const claims = result.claims || [];
+      if (!claims.length) {
+        body.innerHTML =
+          '还没有捞到封面。去<a href="index.html">捞一次漂流瓶</a>，每款游戏的红包封面只能拿一份。';
+        return;
+      }
+      body.outerHTML =
+        '<div class="covers__list" data-covers-body>' +
+        claims
+          .map(
+            (claim) =>
+              '<div class="cover-row">' +
+                '<span class="cover-row__game">' + claim.title + '</span>' +
+                '<code class="cover-row__code">' + claim.code_value + '</code>' +
+                '<span class="cover-row__state">' + (claim.code_status === 'redeemed' ? '已兑换' : '待兑换') + '</span>' +
+              '</div>'
+          )
+          .join('') +
+        '</div>' +
+        '<p class="covers__foot">已收集 ' + claims.length + ' 份 · <a href="index.html">继续去捞</a></p>';
+    })
+    .catch(() => {
+      body.textContent = '暂时连不上海面，等一会儿再试。';
+    });
+
+  return tile;
 }
 
 /* ---------- 纪念墙 ---------- */

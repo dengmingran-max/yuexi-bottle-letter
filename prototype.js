@@ -130,6 +130,32 @@ function showReward() {
   reward.hidden = false;
   rewardBackdrop.hidden = false;
   document.querySelector('[data-collect]').focus({ preventScroll: true });
+  issueCoverCode();
+}
+
+function issueCoverCode() {
+  const cover = document.querySelector('[data-reward-cover]');
+  if (!cover || !window.XD_API) {
+    if (cover) cover.hidden = true;
+    return;
+  }
+  cover.hidden = true;
+  window.XD_API.openBottle()
+    .then((result) => {
+      if (!result || result.ok !== true || result.status !== 'ok') {
+        if (result && result.status === 'collected_all') {
+          document.querySelector('[data-reward-note]').textContent = '你已经集齐所有游戏的红包封面了。';
+        }
+        return;
+      }
+      document.querySelector('[data-reward-game]').textContent = result.game.title;
+      document.querySelector('[data-reward-code]').textContent = result.code.value;
+      cover.hidden = false;
+      document.querySelector('[data-reward-note]').textContent = '这只瓶子来自《' + result.game.title + '》，里面有一枚红包封面激活码。';
+    })
+    .catch(() => {
+      cover.hidden = true;
+    });
 }
 
 function startFishing() {
