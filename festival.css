@@ -207,6 +207,19 @@ a { color: inherit; }
 .cover-row__game { font-size: 14px; }
 .cover-row__code { padding: 3px 8px; border-radius: 8px; background: rgb(242 213 133 / 14%); color: var(--gold); font-size: 11px; letter-spacing: .08em; }
 .cover-row__state { color: #8fa69d; font-size: 10px; }
+.cover-row__btn {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgb(242 213 133 / 40%);
+  border-radius: 99px;
+  background: rgb(242 213 133 / 12%);
+  color: var(--gold);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color .18s ease, opacity .18s ease;
+}
+.cover-row__btn:hover { background: rgb(242 213 133 / 22%); }
+.cover-row__btn:disabled { opacity: .5; cursor: default; }
 .covers__foot { margin: 12px 0 0; color: #9fb3ab; font-size: 11px; }
 .covers__foot a, .tile--covers a { color: var(--gold-soft); }
 

@@ -94,12 +94,36 @@ function myCoversTile() {
               '<div class="cover-row">' +
                 '<span class="cover-row__game">' + claim.title + '</span>' +
                 '<code class="cover-row__code">' + claim.code_value + '</code>' +
-                '<span class="cover-row__state">' + (claim.code_status === 'redeemed' ? '已兑换' : '待兑换') + '</span>' +
+                (claim.code_status === 'redeemed'
+                  ? '<span class="cover-row__state">已兑换</span>'
+                  : '<button class="cover-row__btn" type="button" data-redeem="' + claim.code_value + '">兑换</button>') +
               '</div>'
           )
           .join('') +
         '</div>' +
         '<p class="covers__foot">已收集 ' + claims.length + ' 份 · <a href="index.html">继续去捞</a></p>';
+      $$('[data-redeem]').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.disabled = true;
+          button.textContent = '兑换中';
+          window.XD_API.redeem(button.getAttribute('data-redeem'))
+            .then((result) => {
+              if (result && result.ok) {
+                button.replaceWith(el('span', 'cover-row__state', '已兑换'));
+                notify('《' + result.game + '》的封面已兑换');
+              } else {
+                button.disabled = false;
+                button.textContent = '兑换';
+                notify((result && result.message) || '兑换没成功，再试一次');
+              }
+            })
+            .catch(() => {
+              button.disabled = false;
+              button.textContent = '兑换';
+              notify('兑换没成功，再试一次');
+            });
+        });
+      });
     })
     .catch(() => {
       body.textContent = '暂时连不上海面，等一会儿再试。';
