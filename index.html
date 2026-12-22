@@ -138,7 +138,8 @@
           <g class="message-board__plank">
             <rect x="-54" y="-27" width="108" height="54" rx="7" fill="#8a5a34" stroke="#f0d3a2" stroke-width="2"/>
             <rect x="-44" y="-17" width="88" height="31" rx="4" fill="#f6efd8"/>
-            <text class="message-board__text" x="0" y="3" text-anchor="middle" font-size="9" fill="#4a5a63"></text>
+            <text class="message-board__game" x="0" y="-5" text-anchor="middle" font-size="7" fill="#6f5739"></text>
+            <text class="message-board__text" x="0" y="8" text-anchor="middle" font-size="6" fill="#4a5a63"></text>
             <path d="M-14 27h28" stroke="#c9a06a" stroke-width="3" stroke-linecap="round"/>
           </g>
         </g>
@@ -193,7 +194,7 @@
         <button class="dock-item is-active" type="button" data-panel="sea" aria-current="page"><span class="dock-icon dock-icon--wave" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13q3-4 6 0t6 0 6 0M3 18q3-4 6 0t6 0 6 0"/></svg></span><span>海面</span></button>
         <button class="dock-item" type="button" data-panel="bottles"><span class="dock-icon dock-icon--bottle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l2-3zM9 7h6m-7 6q4 2 8 0"/></svg></span><span>瓶册</span></button>
         <button class="dock-item" type="button" data-panel="map"><span class="dock-icon dock-icon--star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.1 6.1L20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.9zM18.5 3v4m-2-2h4M5 18v3m-1.5-1.5h3"/></svg></span><span>星图</span></button>
-        <button class="dock-item" type="button" data-panel="message"><span class="dock-icon dock-icon--note" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M7 9h7M7 12h9M8 17v2h8v-2"/></svg></span><span>留言板</span></button>
+        <button class="dock-item" type="button" data-panel="message"><span class="dock-icon dock-icon--note" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M7 9h7M7 12h9M8 17v2h8v-2"/></svg></span><span>留言卡</span></button>
       </nav>
     </div>
 
@@ -222,7 +223,10 @@
           <p class="reward-cover__kicker">本款游戏的红包封面</p>
           <b class="reward-cover__game" data-reward-game></b>
           <code class="reward-cover__code" data-reward-code></code>
-          <span class="reward-cover__slot">视频位待上传</span>
+          <div class="reward-video-slot" role="img" aria-label="游戏新年祝贺视频占位">
+            <span class="reward-video-slot__play" aria-hidden="true">▶</span>
+            <span class="reward-video-slot__copy"><b data-reward-video-title>新年祝贺视频</b><small>视频素材待提供</small></span>
+          </div>
         </div>
         <div class="reward-stamp"><span aria-hidden="true">✧</span><span>微光碎片 <b data-reward-points>＋1</b></span></div>
         <button class="collect-button" type="button" data-collect>收入瓶册</button>
@@ -246,15 +250,35 @@
       <div class="panel-scrim" data-compose-close></div>
       <div class="panel-sheet panel-sheet--compose">
         <div class="panel-grab" aria-hidden="true"></div>
-        <button class="panel-close" type="button" data-compose-close aria-label="关闭留言板">×</button>
-        <p class="panel-eyebrow">写给海上某个人</p>
-        <h2 id="compose-title">留言板</h2>
+        <button class="panel-close" type="button" data-compose-close aria-label="关闭留言纪念卡">×</button>
+        <p class="panel-eyebrow">把纪念卡写成一封留言</p>
+        <h2 id="compose-title">留言纪念卡</h2>
         <label class="compose-field">
-          <span class="compose-label">想说的话</span>
-          <textarea class="compose-input" data-compose-input rows="3" maxlength="40" placeholder="今晚的月亮，也落在你的海面了吗？"></textarea>
+          <span class="compose-label">你的名字</span>
+          <input class="compose-name" type="text" data-compose-name maxlength="12" autocomplete="nickname" placeholder="写下卡片署名">
         </label>
-        <p class="compose-meta"><span data-compose-count>0</span> / 40 · 已投出 <b data-message-count>0</b> 块</p>
-        <button class="compose-send" type="button" data-compose-send>投出留言板</button>
+        <label class="compose-field">
+          <span class="compose-label">选择一款已捞到的游戏</span>
+          <select class="compose-game" data-compose-game disabled><option value="">先捞起一只漂流瓶</option></select>
+          <small class="compose-help" data-compose-help>捞起游戏后，这里会出现可选项。</small>
+        </label>
+        <label class="compose-field">
+          <span class="compose-label">写给海上的一句话</span>
+          <textarea class="compose-input" data-compose-input rows="2" maxlength="40" placeholder="写下你的新年祝福"></textarea>
+        </label>
+        <p class="compose-meta"><span data-compose-count>0</span> / 40 字 · 本机投出 <b data-message-count>0</b> 次</p>
+        <div class="compose-preview" aria-live="polite">
+          <div class="compose-preview__head"><span>XD 独立游戏 · 留言纪念卡</span><span>2026</span></div>
+          <strong data-preview-game>等待选择游戏</strong>
+          <span data-preview-name>等待你的名字</span>
+          <p data-preview-wish>等待你的祝福</p>
+          <div class="compose-preview__foot"><span>月汐瓶信</span><span aria-hidden="true">✦</span></div>
+        </div>
+        <div class="compose-actions">
+          <button class="compose-download" type="button" data-compose-download disabled>保存纪念卡</button>
+          <button class="compose-send" type="button" data-compose-send disabled>投出留言</button>
+        </div>
+        <p class="compose-note">投出目前只在本次游戏画面演示，其他玩家不会看到；纪念卡可以保存成图片。</p>
       </div>
     </div>
     <div class="toast" data-toast role="status" aria-live="polite"></div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d2135">
   <title>XD 独立游戏 · 月汐瓶信</title>
-  <meta name="description" content="XD 独立游戏时间线、奖池、漂流瓶短片与纪念卡交换活动。">
+  <meta name="description" content="回看 XD 独立游戏航行留下的作品、祝福与纪念；捞起游戏后制作自己的纪念卡。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="festival.css">
 </head>
@@ -21,22 +21,22 @@
       </span>
     </div>
     <div class="fx-nav__links">
-      <a href="#prize">奖池</a>
       <a href="#wall">纪念墙</a>
-      <a href="#card">纪念卡 · 海图</a>
+      <a href="#blessings">海上足迹</a>
+      <a href="#fishing">留言纪念卡</a>
+      <a href="#fishing">捞漂流瓶</a>
     </div>
   </nav>
 
   <main class="fx-main">
     <header class="fx-hero">
-      <span class="fx-hero__eyebrow">✦ 2026 周年庆 · 全服开放</span>
+      <span class="fx-hero__eyebrow">✦ XD 独立游戏 · 新年航行</span>
       <h1>把这一年，<br>装进一只<em>漂流瓶</em></h1>
-      <p class="fx-hero__lead">从时间线上的第一款游戏，到今晚海面上的第 N 只瓶子。把走过的路做成纪念卡，抛进海里，等一个人把它捞起来。</p>
+      <p class="fx-hero__lead">沿着作品留下的航迹回望，再捞起一只属于自己的漂流瓶，把珍藏的游戏和新年心愿写进留言纪念卡。</p>
       <div class="fx-hero__actions">
-        <a class="fx-btn fx-btn--gold" href="#card">生成我的纪念卡</a>
-        <a class="fx-btn" href="#card">抛一只漂流瓶</a>
+        <a class="fx-btn fx-btn--gold" href="#wall">沿航迹回望</a>
+        <a class="fx-btn" href="#fishing">开始捞瓶</a>
       </div>
-      <div class="fx-statline" id="hero-stats"></div>
       <div class="fx-hero__art" aria-hidden="true">
         <svg viewBox="0 0 250 300" width="100%">
           <defs>
@@ -54,116 +54,32 @@
       </div>
     </header>
 
-    <section class="fx-section" id="prize">
-      <div class="fx-section__head">
-        <h2><i>01</i> 奖池</h2>
-        <p>参加活动就有机会拿到下面这些</p>
-      </div>
-      <div class="fx-flow" id="prize-flow"></div>
-    </section>
-
     <section class="fx-section" id="wall">
       <div class="fx-section__head">
-        <h2><i>02</i> XD 独立游戏时间线</h2>
-        <p>木质是往年的作品，金色框是 2026 周年场</p>
+        <h2><i>01</i> 茫茫大海，数十年航行中……我们经历了什么</h2>
+        <p>一张张作品名，是这趟航行留下的刻度。</p>
       </div>
       <div class="fx-flow" id="wall-flow"></div>
     </section>
 
-    <section class="fx-section" id="card">
+    <section class="fx-section" id="blessings">
       <div class="fx-section__head">
-        <h2><i>03</i> 生成你的 XD 独立游戏纪念卡</h2>
-        <p>填完把它抛进海里，等一个人来捞</p>
+        <h2><i>02</i> 大海里，留下了怎样的足迹和祝福？</h2>
+        <p>把想送出的纪念与心意，留在这片海上。</p>
       </div>
-      <div class="tile card-lab">
-        <form class="form-row" id="card-form">
-          <label class="field">
-            <span>你的名字</span>
-            <input type="text" name="name" maxlength="12" placeholder="海上的旅人" autocomplete="nickname">
-          </label>
-          <label class="field">
-            <span>最想纪念的一款游戏</span>
-            <select name="game" id="card-game"></select>
-          </label>
-          <label class="field">
-            <span>想写的一句话</span>
-            <textarea name="wish" maxlength="40" placeholder="今年最难忘的是……"></textarea>
-          </label>
-          <div class="form-actions">
-            <button class="fx-btn" type="submit">生成纪念卡</button>
-            <button class="fx-btn" type="button" id="card-download">保存成图片</button>
-            <button class="fx-btn fx-btn--gold" type="button" id="card-throw">把卡抛进海里</button>
-          </div>
-        </form>
-        <div class="memcard" id="memcard">
-          <div class="memcard__top">
-            <span class="memcard__badge">XD 独立游戏 · 纪念卡</span>
-            <span class="memcard__year">2026</span>
-          </div>
-          <h3 id="memcard-game">—</h3>
-          <p class="memcard__name" id="memcard-name">还没有填名字</p>
-          <p class="memcard__wish" id="memcard-wish">还没有写想说的话</p>
-          <div class="memcard__foot">
-            <span id="memcard-code">编号 XD-0000</span>
-            <span class="memcard__seal" aria-hidden="true">✦</span>
-          </div>
-        </div>
-      </div>
-      <div class="tile map-wrap" id="map">
-        <div class="map-head">
-          <div>
-            <p class="tile__kicker">Player Map</p>
-            <h3>玩家地图 · 交换你的纪念卡</h3>
-          </div>
-          <p class="map-hint" id="map-count">—</p>
-        </div>
-        <div class="map-stage" id="map-stage"></div>
-        <div class="map-legend">
-          <span><i></i>玩家抛出的瓶子</span>
-          <span><i style="background:#a8dbca"></i>周年场瓶子</span>
-          <span class="map-legend__tip">点开任意一只瓶子，可以交换纪念卡</span>
-        </div>
-      </div>
+      <div class="fx-flow fx-flow--blessings" id="prize-flow"></div>
     </section>
 
-    <footer class="fx-footer">
-      XD 独立游戏 · 月汐瓶信。奖池与纪念墙内容为活动示例数据，可在 festival-data.js 中替换。
-    </footer>
-  </main>
-
-  <div class="bottle-modal" id="bottle-modal" hidden>
-    <div class="bottle-modal__shape" role="dialog" aria-modal="true" aria-labelledby="bottle-msg">
-      <svg class="bottle-modal__glass" viewBox="0 0 320 492" aria-hidden="true">
-        <defs>
-          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#d9f2e6" stop-opacity=".95"/>
-            <stop offset=".55" stop-color="#7fbdb6" stop-opacity=".93"/>
-            <stop offset="1" stop-color="#2f7b86" stop-opacity=".95"/>
-          </linearGradient>
-          <linearGradient id="cork" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d8b077"/><stop offset="1" stop-color="#8a5c2a"/>
-          </linearGradient>
-        </defs>
-        <rect x="128" y="0" width="64" height="44" rx="10" fill="url(#cork)"/>
-        <path d="M118 44h84v28c0 24 12 36 30 48 26 18 40 40 40 72v228c0 40-38 66-112 66S48 460 48 420V192c0-32 14-54 40-72 18-12 30-24 30-48z" fill="url(#glass)" stroke="#bfe6dc" stroke-opacity=".55" stroke-width="2"/>
-        <path d="M84 214c-6 66-4 130 6 168" fill="none" stroke="#eafff6" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
-        <path d="M104 108v58" stroke="#eafff6" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <div class="bottle-modal__inner">
-        <span class="bottle-modal__tag">漂 流 瓶</span>
-        <p class="bottle-modal__msg" id="bottle-msg"></p>
-        <p class="bottle-modal__from" id="bottle-from"></p>
-        <div class="bottle-modal__card">
-          <b id="bottle-card-game"></b>
-          <span id="bottle-card-name"></span>
-        </div>
-        <div class="bottle-modal__actions">
-          <button type="button" id="bottle-exchange">交换我的纪念卡</button>
-          <button type="button" id="bottle-close">把瓶子放回海里</button>
-        </div>
+    <section class="fx-section fishing-section" id="fishing">
+      <div class="fx-section__head">
+        <h2><i>03</i> 捞起漂流瓶，写一封留言</h2>
+        <p>捞到游戏后，打开小游戏左侧的「留言板」，制作并投出你的纪念卡。</p>
       </div>
-    </div>
-  </div>
+      <iframe class="fishing-frame" src="index.html?embed=activity" title="第一视角漂流瓶打捞小游戏" loading="lazy" allow="fullscreen"></iframe>
+    </section>
+
+    <footer class="fx-footer">XD 独立游戏 · 月汐瓶信。</footer>
+  </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

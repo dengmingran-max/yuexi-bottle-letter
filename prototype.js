@@ -13,11 +13,20 @@ const pauseControl = document.querySelector('[data-pause-toggle]');
 const searchButton = document.querySelector('[data-action-search]');
 const searchRing = document.querySelector('.search-ring');
 const messageBoard = document.querySelector('#message-board');
+const boardGame = document.querySelector('.message-board__game');
 const boardText = document.querySelector('.message-board__text');
 const compose = document.querySelector('[data-compose]');
+const composeName = document.querySelector('[data-compose-name]');
+const composeGame = document.querySelector('[data-compose-game]');
 const composeInput = document.querySelector('[data-compose-input]');
 const composeCount = document.querySelector('[data-compose-count]');
 const messageCount = document.querySelector('[data-message-count]');
+const composeHelp = document.querySelector('[data-compose-help]');
+const composePreviewGame = document.querySelector('[data-preview-game]');
+const composePreviewName = document.querySelector('[data-preview-name]');
+const composePreviewWish = document.querySelector('[data-preview-wish]');
+const composeDownload = document.querySelector('[data-compose-download]');
+const composeSend = document.querySelector('[data-compose-send]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const letters = [
@@ -150,8 +159,13 @@ function issueCoverCode() {
       }
       document.querySelector('[data-reward-game]').textContent = result.game.title;
       document.querySelector('[data-reward-code]').textContent = result.code.value;
+      document.querySelector('[data-reward-video-title]').textContent = '《' + result.game.title + '》新年祝贺';
       cover.hidden = false;
       document.querySelector('[data-reward-note]').textContent = '这只瓶子来自《' + result.game.title + '》，里面有一枚红包封面激活码。';
+      if (window.parent !== window) {
+        const targetOrigin = window.location.protocol === 'file:' ? '*' : window.location.origin;
+        window.parent.postMessage({ type: 'xd-claim-updated' }, targetOrigin);
+      }
     })
     .catch(() => {
       cover.hidden = true;
@@ -248,14 +262,15 @@ function searchAgain() {
 
 function openCompose() {
   compose.hidden = false;
-  composeCount.textContent = String(composeInput.value.length);
   messageCount.textContent = String(messagesSent);
+  loadComposeGames();
+  updateComposePreview();
   document.querySelectorAll('.dock-item').forEach((item) => {
     const current = item.dataset.panel === 'message';
     item.classList.toggle('is-active', current);
     current ? item.setAttribute('aria-current', 'page') : item.removeAttribute('aria-current');
   });
-  composeInput.focus({ preventScroll: true });
+  composeName.focus({ preventScroll: true });
 }
 
 function closeCompose() {
@@ -268,22 +283,152 @@ function closeCompose() {
   });
 }
 
-function throwBoard() {
-  const text = composeInput.value.trim();
-  if (!text) {
-    composeInput.focus();
-    notify('先写一句话，再投出去');
+function loadComposeGames() {
+  if (!window.XD_API) {
+    composeHelp.textContent = '领取记录暂时不可用，请稍后再试。';
+    composeGame.disabled = true;
+    updateComposePreview();
     return;
   }
-  boardText.textContent = text.slice(0, 8);
-  compose.hidden = true;
+  const selected = composeGame.value;
+  composeHelp.textContent = '正在读取已捞到的游戏…';
+  composeGame.disabled = true;
+  window.XD_API.claims().then((result) => {
+    if (!result || result.ok !== true) {
+      composeHelp.textContent = '领取记录暂时不可用，请稍后再试。';
+      composeGame.disabled = true;
+      return;
+    }
+    const claims = result.claims || [];
+    composeGame.replaceChildren();
+    const prompt = document.createElement('option');
+    prompt.value = '';
+    prompt.textContent = claims.length ? '选择一款已捞到的游戏' : '先捞起一只漂流瓶';
+    composeGame.appendChild(prompt);
+    claims.forEach((claim) => {
+      const option = document.createElement('option');
+      option.value = claim.title;
+      option.textContent = claim.title;
+      composeGame.appendChild(option);
+    });
+    composeGame.disabled = claims.length === 0;
+    composeHelp.textContent = claims.length
+      ? '从已捞起的 ' + claims.length + ' 款游戏中选择。'
+      : '捞到带游戏记录的漂流瓶后，就能把它写进卡片。';
+    if (claims.length) composeGame.value = claims.some((claim) => claim.title === selected) ? selected : claims[0].title;
+    updateComposePreview();
+  }).catch(() => {
+    composeHelp.textContent = '领取记录暂时不可用，请稍后再试。';
+    composeGame.disabled = true;
+  });
+}
+
+function updateComposePreview() {
+  const name = composeName.value.trim();
+  const game = composeGame.value;
+  const wish = composeInput.value.trim();
+  composeCount.textContent = String(composeInput.value.length);
+  composePreviewGame.textContent = game || '等待选择游戏';
+  composePreviewName.textContent = name ? name + ' 的纪念卡' : '等待你的名字';
+  composePreviewWish.textContent = wish || '等待你的祝福';
+  composeDownload.disabled = !(name && game);
+  composeSend.disabled = !(name && game && wish);
+}
+
+function drawCardLines(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const lines = [];
+  let line = '';
+  for (const character of String(text || '').replace(/\s+/g, ' ')) {
+    if (line && ctx.measureText(line + character).width > maxWidth) {
+      lines.push(line);
+      line = character;
+      if (lines.length >= maxLines) break;
+    } else {
+      line += character;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  lines.forEach((row, index) => ctx.fillText(row, x, y + index * lineHeight));
+}
+
+function createComposeCard() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 900;
+  canvas.height = 1200;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f8f1dc';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#a77c43';
+  ctx.lineWidth = 7;
+  ctx.strokeRect(28, 28, 844, 1144);
+  ctx.strokeStyle = 'rgba(122,79,38,.18)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(48, 48, 804, 1104);
+  ctx.fillStyle = '#80603a';
+  ctx.font = '600 30px "Microsoft YaHei", sans-serif';
+  ctx.fillText('XD 独立游戏 · 留言纪念卡', 80, 118);
+  ctx.fillStyle = '#8b7958';
+  ctx.font = '400 26px "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('2026', 820, 118);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#31484b';
+  ctx.font = '700 60px "Microsoft YaHei", sans-serif';
+  drawCardLines(ctx, composeGame.value, 80, 300, 740, 76, 2);
+  ctx.fillStyle = '#80603a';
+  ctx.font = '400 36px "Microsoft YaHei", sans-serif';
+  ctx.fillText(composeName.value.trim() + ' 的纪念卡', 80, 445);
+  ctx.fillStyle = '#37464a';
+  ctx.font = '400 40px "Microsoft YaHei", sans-serif';
+  drawCardLines(ctx, composeInput.value.trim(), 80, 570, 740, 70, 4);
+  ctx.strokeStyle = 'rgba(90,70,40,.24)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(80, 1030);
+  ctx.lineTo(820, 1030);
+  ctx.stroke();
+  ctx.fillStyle = '#80603a';
+  ctx.font = '400 28px "Microsoft YaHei", sans-serif';
+  ctx.fillText('月汐瓶信 · 愿祝福漂向远方', 80, 1090);
+  ctx.beginPath();
+  ctx.arc(770, 1080, 42, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(160,110,50,.5)';
+  ctx.stroke();
+  ctx.fillStyle = '#a9752f';
+  ctx.font = '32px sans-serif';
+  ctx.fillText('✦', 758, 1091);
+  return canvas;
+}
+
+function saveComposeCard() {
+  if (composeDownload.disabled) {
+    notify('请填写名字并选择已捞到的游戏');
+    return;
+  }
+  const safeTitle = composeGame.value.replace(/[^一-龥a-zA-Z0-9]/g, '-') || 'memory';
+  const link = document.createElement('a');
+  link.download = 'xd-message-card-' + safeTitle + '.png';
+  link.href = createComposeCard().toDataURL('image/png');
+  link.click();
+  notify('留言纪念卡已保存为图片');
+}
+
+function throwBoard() {
+  updateComposePreview();
+  if (composeSend.disabled) {
+    notify('请填写名字、选择游戏并写下一句祝福');
+    return;
+  }
+  boardGame.textContent = composeGame.value.slice(0, 10);
+  boardText.textContent = composeInput.value.trim().replace(/\s+/g, ' ').slice(0, 13);
+  closeCompose();
   messageBoard.classList.remove('is-thrown');
   void messageBoard.getBoundingClientRect();
   messageBoard.classList.add('is-thrown');
   messagesSent += 1;
   messageCount.textContent = String(messagesSent);
   statusLine.textContent = '你的留言板正漂向远方的海';
-  notify('留言板已投出 · 共 ' + messagesSent + ' 块');
+  notify('《' + composeGame.value + '》的留言纪念卡已投出');
   window.setTimeout(() => messageBoard.classList.remove('is-thrown'), 2700);
 }
 
@@ -339,9 +484,11 @@ searchButton.addEventListener('click', searchAgain);
 document.querySelectorAll('[data-compose-close]').forEach((control) => {
   control.addEventListener('click', closeCompose);
 });
-document.querySelector('[data-compose-send]').addEventListener('click', throwBoard);
-composeInput.addEventListener('input', () => {
-  composeCount.textContent = String(composeInput.value.length);
+composeSend.addEventListener('click', throwBoard);
+composeDownload.addEventListener('click', saveComposeCard);
+[composeName, composeGame, composeInput].forEach((field) => {
+  field.addEventListener('input', updateComposePreview);
+  field.addEventListener('change', updateComposePreview);
 });
 composeInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.shiftKey) {
